@@ -1129,50 +1129,60 @@
     },
     "600": {
       "$type": "number",
-      "$value": 20,
+      "$value": 18,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "650": {
       "$type": "number",
-      "$value": 24,
+      "$value": 20,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "700": {
       "$type": "number",
-      "$value": 28,
+      "$value": 24,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "750": {
       "$type": "number",
-      "$value": 32,
+      "$value": 26,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "800": {
       "$type": "number",
-      "$value": 36,
+      "$value": 28,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "850": {
       "$type": "number",
-      "$value": 40,
+      "$value": 32,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "900": {
       "$type": "number",
-      "$value": 44,
+      "$value": 36,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "950": {
       "$type": "number",
-      "$value": 48,
+      "$value": 40,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "1000": {
       "$type": "number",
-      "$value": 52,
+      "$value": 44,
+      "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
+    },
+    "1050": {
+      "$type": "number",
+      "$value": 48,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
     "1100": {
+      "$type": "number",
+      "$value": 52,
+      "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
+    },
+    "1150": {
       "$type": "number",
       "$value": 56,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
@@ -1182,7 +1192,7 @@
       "$value": 60,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."
     },
-    "1300": {
+    "1250": {
       "$type": "number",
       "$value": 100,
       "$description": "Raw primitive. Not for direct use in components — reference it through a semantic token in \"alias\", then a role token in \"mapped\"."

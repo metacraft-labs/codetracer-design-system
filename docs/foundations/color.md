@@ -335,19 +335,19 @@ Only inside the code editor and code views. The desktop paints Monaco from its o
 
 ### Code editor: surface
 
-Code editor chrome background.
-
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
-| `colors-editor-surface-primary` | Default step. | `#1b1b1b` | `#f7f6f4` |
-| `colors-editor-surface-secondary` | One step lifted from default. | `#282828` | `#efeeec` |
-| `colors-editor-surface-tertiary` | Third step, the most raised editor chrome. | `#565656` | `#d9d6d1` |
-| `colors-editor-surface-select` | Selected text / active range in the editor. | `#3e3e3b` | `#e4e2df` |
+| `colors-editor-surface-primary` | Code editor chrome background. Default step. | `#1b1b1b` | `#f7f6f4` |
+| `colors-editor-surface-secondary` | Code editor chrome background. One step lifted from default. | `#282828` | `#efeeec` |
+| `colors-editor-surface-tertiary` | Code editor chrome background. Third step, the most raised editor chrome. | `#565656` | `#d9d6d1` |
+| `colors-editor-surface-select` | Code editor chrome background. Selected text / active range in the editor. | `#3e3e3b` | `#e4e2df` |
+| `colors-editor-surface-find-match` | — | `#1e3a8a` | `#93c5fd` |
+| `colors-editor-surface-find-match-highlight` | — | `#c2410c` | `#fdba74` |
 
 ### Code editor: action
 
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
 | `colors-editor-action-primary` | Code editor accent — gutter marks, active line, selection handles. Default step. | `#818cf8` | `#4f46e5` |
-| `colors-editor-action-secondary` | Code editor accent — gutter marks, active line, selection handles. One step lifted from default. | `#facc15` | `#facc15` |
+| `colors-editor-action-secondary` | Code editor accent — gutter marks, active line, selection handles. One step lifted from default. | `#facc15` | `#eab308` |
 | `colors-editor-action-tertiary` | Code editor accent. Third, neutral accent: the highest-contrast mark (white in Dark, near-black in Light). | `#f3f3f3` | `#1d1c1a` |

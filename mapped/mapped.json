@@ -1547,10 +1547,6 @@
           "$type": "color",
           "$value": "{colors.information.900}",
           "$extensions": {
-            "com.figma.scopes": [
-              "ALL_SCOPES"
-            ],
-            "com.figma.hiddenFromPublishing": false,
             "modes": {
               "Dark": "{colors.information.900}",
               "Light": "{colors.blue.300}"
@@ -1561,10 +1557,6 @@
           "$type": "color",
           "$value": "{colors.warning.700}",
           "$extensions": {
-            "com.figma.scopes": [
-              "ALL_SCOPES"
-            ],
-            "com.figma.hiddenFromPublishing": false,
             "modes": {
               "Dark": "{colors.warning.700}",
               "Light": "{colors.orange.300}"
@@ -1591,7 +1583,7 @@
           "$extensions": {
             "modes": {
               "Dark": "{colors.yellow.400}",
-              "Light": "{colors.yellow.400}"
+              "Light": "{colors.yellow.500}"
             }
           }
         },
