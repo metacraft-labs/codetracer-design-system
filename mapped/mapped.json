@@ -389,7 +389,7 @@
             "$extensions": {
               "modes": {
                 "Dark": "{colors.neutral.cold.750}",
-                "Light": "{colors.neutral.stone.50}"
+                "Light": "{colors.neutral.stone.75}"
               }
             }
           },
@@ -400,7 +400,7 @@
             "$extensions": {
               "modes": {
                 "Dark": "{colors.neutral.cold.950}",
-                "Light": "{colors.neutral.stone.50}"
+                "Light": "{colors.neutral.stone.25}"
               }
             }
           }
@@ -457,7 +457,7 @@
             "$extensions": {
               "modes": {
                 "Dark": "{colors.neutral.cold.650}",
-                "Light": "{colors.neutral.stone.200}"
+                "Light": "{colors.neutral.stone.250}"
               }
             }
           },
@@ -468,7 +468,7 @@
             "$extensions": {
               "modes": {
                 "Dark": "{colors.neutral.cold.550}",
-                "Light": "{colors.neutral.stone.250}"
+                "Light": "{colors.neutral.stone.300}"
               }
             }
           },
@@ -1583,7 +1583,7 @@
           "$extensions": {
             "modes": {
               "Dark": "{colors.yellow.400}",
-              "Light": "{colors.yellow.500}"
+              "Light": "{colors.yellow.700}"
             }
           }
         },

@@ -28,8 +28,8 @@ Structural page layer, non-interactive. Use for the fixed chrome a screen is bui
 |---|---|---|---|
 | `colors-ui-surface-base-canvas` | The page itself; the bottom-most layer. | `#1b1b1b` | `#e4e2df` |
 | `colors-ui-surface-base-panel` | A sidebar or docked region sitting on the canvas. | `#282828` | `#efeeec` |
-| `colors-ui-surface-base-card` | A discrete content block. | `#262626` | `#f7f6f4` |
-| `colors-ui-surface-base-raised` | Sits behind the canvas — app chrome under the content. | `#161616` | `#f7f6f4` |
+| `colors-ui-surface-base-card` | A discrete content block. | `#262626` | `#f3f2f0` |
+| `colors-ui-surface-base-raised` | Sits behind the canvas — app chrome under the content. | `#161616` | `#fbfaf9` |
 
 ### Surfaces: primary
 
@@ -41,8 +41,8 @@ Interactive component surface. This is the ramp with hover and disabled states �
 | `colors-ui-surface-primary-default-hover` | Hover state of default. | `#262626` | `#e4e2df` |
 | `colors-ui-surface-primary-secondary` | One step lifted from default. | `#282828` | `#e4e2df` |
 | `colors-ui-surface-primary-secondary-hover` | Hover state of secondary. | `#333333` | `#d9d6d1` |
-| `colors-ui-surface-primary-tertiary` | Two steps lifted; the most prominent resting surface. | `#333333` | `#d9d6d1` |
-| `colors-ui-surface-primary-tertiary-hover` | Hover state of tertiary. | `#414141` | `#cfccc7` |
+| `colors-ui-surface-primary-tertiary` | Two steps lifted; the most prominent resting surface. | `#333333` | `#cfccc7` |
+| `colors-ui-surface-primary-tertiary-hover` | Hover state of tertiary. | `#414141` | `#c5c2bc` |
 | `colors-ui-surface-primary-disabled` | Non-interactive state. Never rely on colour alone to signal this. | `#282828` | `#e4e2df` |
 
 ### Surfaces: on-color
@@ -349,5 +349,5 @@ Only inside the code editor and code views. The desktop paints Monaco from its o
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
 | `colors-editor-action-primary` | Code editor accent — gutter marks, active line, selection handles. Default step. | `#818cf8` | `#4f46e5` |
-| `colors-editor-action-secondary` | Code editor accent — gutter marks, active line, selection handles. One step lifted from default. | `#facc15` | `#eab308` |
+| `colors-editor-action-secondary` | Code editor accent — gutter marks, active line, selection handles. One step lifted from default. | `#facc15` | `#a16207` |
 | `colors-editor-action-tertiary` | Code editor accent. Third, neutral accent: the highest-contrast mark (white in Dark, near-black in Light). | `#f3f3f3` | `#1d1c1a` |

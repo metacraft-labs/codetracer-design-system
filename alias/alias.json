@@ -206,9 +206,19 @@
         }
       },
       "stone": {
+        "25": {
+          "$type": "color",
+          "$value": "{colors.stone.25}",
+          "$description": "Semantic ramp step (Light theme neutrals). Intermediate layer — bind components to a colors/ui/* token in \"mapped\" instead."
+        },
         "50": {
           "$type": "color",
           "$value": "{colors.stone.50}",
+          "$description": "Semantic ramp step (Light theme neutrals). Intermediate layer — bind components to a colors/ui/* token in \"mapped\" instead."
+        },
+        "75": {
+          "$type": "color",
+          "$value": "{colors.stone.75}",
           "$description": "Semantic ramp step (Light theme neutrals). Intermediate layer — bind components to a colors/ui/* token in \"mapped\" instead."
         },
         "100": {
@@ -994,6 +1004,33 @@
     }
   },
   "border": {
+    "border width": {
+      "none": {
+        "$type": "number",
+        "$value": "{scale.0}",
+        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
+      },
+      "thin": {
+        "$type": "number",
+        "$value": "{scale.50}",
+        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
+      },
+      "default": {
+        "$type": "number",
+        "$value": "{scale.100}",
+        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
+      },
+      "medium": {
+        "$type": "number",
+        "$value": "{scale.150}",
+        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
+      },
+      "thick": {
+        "$type": "number",
+        "$value": "{scale.200}",
+        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
+      }
+    },
     "border radius": {
       "none": {
         "$type": "number",
@@ -1048,33 +1085,6 @@
       "full": {
         "$type": "number",
         "$value": "{scale.1250}",
-        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
-      }
-    },
-    "border width": {
-      "none": {
-        "$type": "number",
-        "$value": "{scale.0}",
-        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
-      },
-      "thin": {
-        "$type": "number",
-        "$value": "{scale.50}",
-        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
-      },
-      "default": {
-        "$type": "number",
-        "$value": "{scale.100}",
-        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
-      },
-      "medium": {
-        "$type": "number",
-        "$value": "{scale.150}",
-        "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
-      },
-      "thick": {
-        "$type": "number",
-        "$value": "{scale.200}",
         "$description": "Semantic ramp step. This is an intermediate layer — bind components to a colors/ui/* token in the \"mapped\" collection instead of binding here directly."
       }
     }

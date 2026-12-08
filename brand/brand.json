@@ -799,9 +799,19 @@
       }
     },
     "stone": {
+      "25": {
+        "$type": "color",
+        "$value": "#fbfaf9",
+        "$description": "Raw primitive. Softer warm neutral (half the warmth of clay, same lightness per step). Used by the Light theme. Reference it through colors/neutral/stone in \"alias\"."
+      },
       "50": {
         "$type": "color",
         "$value": "#f7f6f4",
+        "$description": "Raw primitive. Softer warm neutral (half the warmth of clay, same lightness per step). Used by the Light theme. Reference it through colors/neutral/stone in \"alias\"."
+      },
+      "75": {
+        "$type": "color",
+        "$value": "#f3f2f0",
         "$description": "Raw primitive. Softer warm neutral (half the warmth of clay, same lightness per step). Used by the Light theme. Reference it through colors/neutral/stone in \"alias\"."
       },
       "100": {
