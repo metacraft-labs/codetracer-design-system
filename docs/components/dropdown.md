@@ -28,7 +28,7 @@
 | Row | `src/frontend/styles/components/menu_item.styl` (`.ct-menu-item`) |
 | Hover colour | `DROPDOWN_HOVER_BG` in `src/frontend/styles/components/button.styl` |
 | Mixins | `dropdown-surface()` the full menu: chrome + clip to the radius + reveal animation · `dropdown-surface-chrome()` the look only, no clip and no animation · `dropdown-surface-row()` a row's text size and side padding, square corners · `dropdown-scrollbar()` a 6px scrollbar for a menu · `key-focus()` (button.styl) the keyboard outline |
-| Constants | `DROPDOWN_RADIUS` 4px · `DROPDOWN_INSET` 4px between the menu's frame and its rows, on every side (D-51) · `DROPDOWN_TRIGGER_GAP` 6px between trigger and menu · `DROPDOWN_TRIGGER_OFFSET` the same gap measured from the trigger's bottom · `DROPDOWN_SCROLLBAR_SIZE` 6px · `DROPDOWN_HOVER_BG` (all in `shared_widgets.styl` except the hover, in `button.styl`) |
+| Constants | `DROPDOWN_RADIUS` 6px (D-61) · `DROPDOWN_INSET` 4px between the menu's frame and its rows, on every side (D-51) · `DROPDOWN_TRIGGER_GAP` 6px between trigger and menu · `DROPDOWN_TRIGGER_OFFSET` the same gap measured from the trigger's bottom · `DROPDOWN_SCROLLBAR_SIZE` 6px · `DROPDOWN_HOVER_BG` (all in `shared_widgets.styl` except the hover, in `button.styl`) |
 | Ready-made picker | `.ct-picker` / `.ct-picker-trigger` / `.ct-picker-dropdown` in `shared_widgets.styl`, rendered by `renderPicker` in `src/frontend/viewmodel/views/isonim_request_panel_view.nim` |
 | Keyboard | `src/frontend/viewmodel/views/keyboard_focus.nim` (arrow keys, focus, Esc), `src/frontend/ui/key_router.nim` (Esc first, D-21) |
 | Tooltip rule | `src/frontend/viewmodel/views/tooltips.nim` (`isOpen()`, D-35) |
@@ -88,11 +88,11 @@ old row markup).
 
 | Variant | Mixin | When |
 |---|---|---|
-| Standard | `dropdown-surface()` | **Every new dropdown.** Clips rows to the 4px corners and plays the reveal. |
+| Standard | `dropdown-surface()` | **Every new dropdown.** Clips rows to the 6px corners and plays the reveal. |
 | Chrome only | `dropdown-surface-chrome()` | Only for a menu that is rebuilt while open, or that shows children outside its box (submenus). Both broke `#menu-main` (flicker, missing submenus); the comment above `dropdown-surface()` explains. Clip the rows on an inner element instead (`#menu-elements`). |
 
 - Fill `colors-ui-surface-primary-default`, a 0.5px (`0.03125rem`)
-  `colors-ui-border-primary` border, `DROPDOWN_RADIUS` (4px), no shadow.
+  `colors-ui-border-primary` border, `DROPDOWN_RADIUS` (6px, D-61), no shadow.
 - Inset: every menu pads its surface by `DROPDOWN_INSET` (4px, `0.25rem`) on
   every side, so a row's hover never touches the frame (D-51). Rows have no
   gap between them. The editor right-click menu's hint line is a footer and
@@ -237,7 +237,7 @@ other work; ask Nikolay.
 - Don't set a font size on a row or take it from the menu. `ct-menu-item` sets 14px in `rem` (D-26).
 - Don't write sizes in `em` on a menu; it changes with the container. Use `rem` (and land on whole pixels).
 - Don't use `key-focus` for the chosen row, or a fill for the keyboard's row (D-16, D-18).
-- Don't reuse `LIST_HOVER_BG` (#333333) for a row's hover; it looks like the chosen row (D-30).
+- Don't reuse a panel row's hover (`LIST_HOVER_BG`) or the chosen row's fill (`secondary-hover`, #333333) for a menu row's hover (D-30, D-64).
 - Don't draw a line between rows (D-29). A line that sets apart a part of the menu (a search field, a "New branch" row) is not a row line.
 - Don't fade a disabled row with `opacity` or change its fill.
 - Don't put `overflow-y: auto` before the mixin; the mixin's `overflow: hidden` wins.

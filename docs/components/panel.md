@@ -108,7 +108,7 @@ tdiv(class = "ct-flex"):
 | Corners | `TAB_CORNER_RADIUS` 4px, square where the active tab is flush with the edge | D-12 |
 | Top inset | 8px (`PANEL_INSET`), padding on `.lm_content`. Your rows add no top padding | D-11 |
 | Side inset | 8px on text, fields and values. Rows with a fill (list, table, header bands) run edge to edge, with content 8px in | `button.styl` comment on `PANEL_INSET` |
-| Row hover | `LIST_HOVER_BG` (`surface/primary/secondary-hover`), whole row, square corners | `button.styl` |
+| Row hover | `LIST_HOVER_BG`: the panel fill 60 % (dark) / 40 % (light) of the way to `surface/primary/secondary-hover` — #2F2F2F / #E6E4E1, about 1.10:1 on the panel in both themes. Whole row, square corners. Quieter than a selected row, which keeps `secondary-hover` | `button.styl`, D-64 |
 | Scrollbar | 8px (`PANEL_SCROLLBAR_SIZE`), thumb `surface/primary/tertiary`, hover and drag `tertiary-hover` | `shared_widgets.styl` |
 | Root text | Space Grotesk, weight 400, line height 1.5em | `.component-container` |
 
