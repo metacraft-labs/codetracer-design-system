@@ -27,8 +27,8 @@
 | Surface (the menu) | `src/frontend/styles/components/shared_widgets.styl` |
 | Row | `src/frontend/styles/components/menu_item.styl` (`.ct-menu-item`) |
 | Hover colour | `DROPDOWN_HOVER_BG` in `src/frontend/styles/components/button.styl` |
-| Mixins | `dropdown-surface()` the full menu: chrome + clip to the radius + reveal animation · `dropdown-surface-chrome()` the look only, no clip and no animation · `dropdown-surface-row()` rounds the first and last row into the menu's corners · `dropdown-scrollbar()` a 6px scrollbar for a menu · `key-focus()` (button.styl) the keyboard outline |
-| Constants | `DROPDOWN_RADIUS` 4px · `DROPDOWN_TRIGGER_GAP` 6px between trigger and menu · `DROPDOWN_TRIGGER_OFFSET` the same gap measured from the trigger's bottom · `DROPDOWN_SCROLLBAR_SIZE` 6px · `DROPDOWN_HOVER_BG` (all in `shared_widgets.styl` except the hover, in `button.styl`) |
+| Mixins | `dropdown-surface()` the full menu: chrome + clip to the radius + reveal animation · `dropdown-surface-chrome()` the look only, no clip and no animation · `dropdown-surface-row()` a row's text size and side padding, square corners · `dropdown-scrollbar()` a 6px scrollbar for a menu · `key-focus()` (button.styl) the keyboard outline |
+| Constants | `DROPDOWN_RADIUS` 4px · `DROPDOWN_INSET` 4px between the menu's frame and its rows, on every side (D-51) · `DROPDOWN_TRIGGER_GAP` 6px between trigger and menu · `DROPDOWN_TRIGGER_OFFSET` the same gap measured from the trigger's bottom · `DROPDOWN_SCROLLBAR_SIZE` 6px · `DROPDOWN_HOVER_BG` (all in `shared_widgets.styl` except the hover, in `button.styl`) |
 | Ready-made picker | `.ct-picker` / `.ct-picker-trigger` / `.ct-picker-dropdown` in `shared_widgets.styl`, rendered by `renderPicker` in `src/frontend/viewmodel/views/isonim_request_panel_view.nim` |
 | Keyboard | `src/frontend/viewmodel/views/keyboard_focus.nim` (arrow keys, focus, Esc), `src/frontend/ui/key_router.nim` (Esc first, D-21) |
 | Tooltip rule | `src/frontend/viewmodel/views/tooltips.nim` (`isOpen()`, D-35) |
@@ -62,7 +62,7 @@ slot (the Columns menu, `isonim_event_log_view.nim`).
 | VCS branch picker | `dropdown-surface()` | `ct-menu-item` | `vcs.styl` (`.vcs-branch-dropdown`), `isonim_vcs_view.nim` |
 | Agent model / branch | `dropdown-surface()` via `agent-toolbar-menu()` | `ct-menu-item` | `agent_activity.styl`, `isonim_agent_activity_view.nim` |
 | Agent settings selects | `dropdown-surface()` | `ct-menu-item` (+ tick on the chosen row) | `agent_activity.styl` (`.agent-settings-dropdown-list`) |
-| Agent add-context | `dropdown-surface()` | `ct-menu-item` + `dropdown-surface-row()`, own padding and hover rule | `agent_activity.styl` (`.agent-add-context-dropdown`) |
+| Agent add-context | `dropdown-surface()` | `ct-menu-item` | `agent_activity.styl` (`.agent-add-context-dropdown`) |
 | Event Log Columns | `dropdown-surface()` | `ct-menu-item` + checkbox + drag handle | `event_log.styl` (`.eventLog-columns-menu`), `isonim_event_log_view.nim` |
 | Status bar tab-list | `dropdown-surface()` | `ct-menu-item` + `dropdown-surface-row()` | `auto_hide.styl` (`.auto-hide-tablist-menu`), `isonim_auto_hide_collapsed_icons_view.nim` |
 | Command palette results | `dropdown-surface()` | `ct-menu-item` + `dropdown-surface-row()` | `command-palette.styl`, `isonim_command_palette_view.nim` |
@@ -93,8 +93,10 @@ old row markup).
 
 - Fill `colors-ui-surface-primary-default`, a 0.5px (`0.03125rem`)
   `colors-ui-border-primary` border, `DROPDOWN_RADIUS` (4px), no shadow.
-- Inset: the pickers and Agent menus pad the surface by 4px (`0.25rem`) on
-  every side (D-37). Rows have no gap between them.
+- Inset: every menu pads its surface by `DROPDOWN_INSET` (4px, `0.25rem`) on
+  every side, so a row's hover never touches the frame (D-51). Rows have no
+  gap between them. The editor right-click menu's hint line is a footer and
+  runs through the inset to the menu's sides.
 - Gap to the trigger: `DROPDOWN_TRIGGER_GAP` (6px), below the trigger with
   `top: DROPDOWN_TRIGGER_OFFSET`, or above it with `bottom:` when the trigger
   sits at the bottom of a panel (Agent toolbar, status bar).
@@ -110,8 +112,8 @@ old row markup).
 
 One size: **36px** (`2.25rem`). Text 14px (`0.875rem`, D-26), Space Grotesk,
 weight 400. Side padding and icon gap `0.5em` (7px at 14px). Icon slot 1em.
-Label and sublabel cut off with an ellipsis. Rows are square; only the first
-and last row round into the menu's corners.
+Label and sublabel cut off with an ellipsis. Rows are square, the first and
+last too: they stand 4px inside the frame (D-51).
 
 | Row kind | How |
 |---|---|
@@ -191,7 +193,8 @@ Rows normally have no tooltip; a disabled Agent add-context row keeps
 ### Adding a new dropdown: the checklist
 
 1. Surface: call `dropdown-surface()` (not your own fill, border or radius).
-   Pad it `0.25rem`. Place it with `DROPDOWN_TRIGGER_OFFSET`.
+   Pad it `DROPDOWN_INSET` (never your own number, never `em`). Place it with
+   `DROPDOWN_TRIGGER_OFFSET`.
 2. Rows: emit `ct-menu-item` with a `ct-menu-item-label` child. Mark the saved
    value `ct-menu-item--chosen`. Don't set a font size on the row.
 3. Trigger: a real button with a shared class (D-41), or `.ct-picker-trigger`.
@@ -225,6 +228,7 @@ other work; ask Nikolay.
 - **D-35** An open or just-pressed trigger shows no tooltip.
 - **D-37** The Agent panel's menus are the shared dropdown (4px inset, 36px rows).
 - **D-41** Every menu is in `DROPDOWNS`, so Esc closes it.
+- **D-51** Every menu keeps its rows 4px (`DROPDOWN_INSET`) inside its frame, on all four sides; rows are square.
 
 ## Don't
 
@@ -260,7 +264,7 @@ then **the code wins**.
 | `dropdown-item` hover and selected: the same fill, `surface/primary/secondary` | hover `DROPDOWN_HOVER_BG`, chosen `surface/primary/tertiary`, different on purpose (D-30) | |
 | `menu-item` disabled: fill `default-hover` | fill unchanged, only text and icon grey | |
 | `dropdown-item` secondary text `text/primary/caption` | sublabel `text/primary/body-subtle` | `menu-item` matches the code |
-| `menu-item` corner=rounded (8px / 6px rows) | square rows; only the menu's ends round (4px) | |
+| `menu-item` corner=rounded (8px / 6px rows) | square rows, 4px inside the menu's frame (D-51) | |
 | `menu-item` type=line (dot, line under the lg row) | no such row; no line between rows (D-29) | |
 | Open example's menu: `surface/base/card` fill, 1px `border/secondary`, 10px radius, 4px top/bottom inset | `surface/primary/default`, 0.5px `border/primary`, 4px radius, 4px inset all round | |
 | Open example's trigger: a 36px field (`surface/input/default`, 8px radius, `border/action` when open) | a 26px md button; open = `control-button-active()` | |

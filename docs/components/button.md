@@ -34,6 +34,7 @@
 ct-button-<size>-<type>          text button        ct-button-md-secondary
 ct-button-image-<size>-<type>    icon-only button   ct-button-image-md-secondary
 ct-button-no-border              modifier: drops the border (used in a few toolbars)
+ct-panel-close                   a close × inside a panel: bare icon, no outline (D-54)
 ```
 
 - **size:** `xl` · `lg` · `md` · `sm` · `xs` (heights below)
@@ -150,6 +151,8 @@ other work; ask Nikolay.
 - Don't put an icon in as a `background-image` with a baked-in colour. It
   disappears in one of the themes (D-38, D-42).
 - Don't remove `outline` on focus without `key-focus()` in its place.
+- Don't give a close × inside a panel an outline or a fill. Use
+  `ct-panel-close` with `ct-button-image-sm-secondary` (D-54).
 
 ## Figma ↔ code differences
 
