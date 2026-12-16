@@ -1158,6 +1158,19 @@
               }
             }
           }
+        },
+        "highlight": {
+          "primary": {
+            "$type": "color",
+            "$value": "#ffb957",
+            "$description": "Highlighted part of an icon: the code line a step lands on in the debugger step icons (step in/out and their reverses). Dark is #FFB957, which is not on the brand scale; Light = orange/700 so it stays readable on light toolbars.",
+            "$extensions": {
+              "modes": {
+                "Dark": "#ffb957",
+                "Light": "{colors.orange.700}"
+              }
+            }
+          }
         }
       },
       "role": {
