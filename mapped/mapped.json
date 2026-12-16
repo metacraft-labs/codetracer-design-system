@@ -1162,12 +1162,12 @@
         "highlight": {
           "primary": {
             "$type": "color",
-            "$value": "#ffb957",
-            "$description": "Highlighted part of an icon: the code line a step lands on in the debugger step icons (step in/out and their reverses). Dark is #FFB957, which is not on the brand scale; Light = orange/700 so it stays readable on light toolbars.",
+            "$value": "{colors.yellow.400}",
+            "$description": "Hover/press/key-focus highlight of the debugger nav icons (D-69): same yellow as the editor's current-row arrow (execution pointer). Dark yellow/400, Light yellow/700.",
             "$extensions": {
               "modes": {
-                "Dark": "#ffb957",
-                "Light": "{colors.orange.700}"
+                "Dark": "{colors.yellow.400}",
+                "Light": "{colors.yellow.700}"
               }
             }
           }
