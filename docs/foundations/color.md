@@ -72,7 +72,7 @@ Primary action fill (brand indigo).
 
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
-| `colors-ui-surface-action-primary` | Reserved for the single most important action in an area. Dark = brand/500, Light = brand/600. Pair with colors/ui/text/on-action/* and icon/on-action/*. A disabled primary keeps this fill (D-20). Default step. | `#6366f1` | `#4f46e5` |
+| `colors-ui-surface-action-primary` | Reserved for the single most important action in an area. brand/600 in both themes; Dark used brand/500 until 2026-12-17, where its light label failed AA contrast (D-80). Pair with colors/ui/text/on-action/* and icon/on-action/*. A disabled primary keeps this fill (D-20). Default step. | `#4f46e5` | `#4f46e5` |
 | `colors-ui-surface-action-primary-hover` | Hover state: brand/700 in both themes. Pair with colors/ui/text/on-action/*. | `#4338ca` | `#4338ca` |
 
 ### Surfaces: alert
@@ -127,7 +127,7 @@ Text sitting on the brand action fill (surface/action/*).
 
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
-| `colors-ui-text-on-action-primary` | Near-white in both themes, so it reads on brand/500 (Dark) and brand/600 (Light). Default step. | `#f3f3f3` | `#f7f6f4` |
+| `colors-ui-text-on-action-primary` | Near-white in both themes, so it reads on brand/600 (both themes). Default step. | `#f3f3f3` | `#f7f6f4` |
 | `colors-ui-text-on-action-primary-hover` | Near-white in both themes. Hover state. | `#c8c8c8` | `#f7f6f4` |
 
 ### Text: error
@@ -241,6 +241,12 @@ Warning-coloured icon.
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
 | `colors-ui-icon-on-action-primary` | Icon sitting on the brand action fill (primary button). Matches text/on-action/primary; light in both Light and Dark because the action surface is the same in both. | `#f3f3f3` | `#f7f6f4` |
+
+### Icons: highlight
+
+| Token (stylus variable) | Use it for | Dark | Light |
+|---|---|---|---|
+| `colors-ui-icon-highlight-primary` | Hover/press/key-focus highlight of the debugger nav icons (D-69): same yellow as the editor's current-row arrow (execution pointer). Dark yellow/400, Light yellow/700. | `#facc15` | `#a16207` |
 
 ## Borders
 

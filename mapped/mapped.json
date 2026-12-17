@@ -153,7 +153,7 @@
           "primary": {
             "$type": "color",
             "$value": "{colors.neutral.cold.50}",
-            "$description": "Text sitting on the brand action fill (surface/action/*). Near-white in both themes, so it reads on brand/500 (Dark) and brand/600 (Light). Default step.",
+            "$description": "Text sitting on the brand action fill (surface/action/*). Near-white in both themes, so it reads on brand/600 (both themes). Default step.",
             "$extensions": {
               "modes": {
                 "Dark": "{colors.neutral.cold.50}",
@@ -568,11 +568,11 @@
         "action": {
           "primary": {
             "$type": "color",
-            "$value": "{colors.brand.500}",
-            "$description": "Primary action fill (brand indigo). Reserved for the single most important action in an area. Dark = brand/500, Light = brand/600. Pair with colors/ui/text/on-action/* and icon/on-action/*. A disabled primary keeps this fill (D-20). Default step.",
+            "$value": "{colors.brand.600}",
+            "$description": "Primary action fill (brand indigo). Reserved for the single most important action in an area. brand/600 in both themes; Dark used brand/500 until 2026-12-17, where its light label failed AA contrast (D-80). Pair with colors/ui/text/on-action/* and icon/on-action/*. A disabled primary keeps this fill (D-20). Default step.",
             "$extensions": {
               "modes": {
-                "Dark": "{colors.brand.500}",
+                "Dark": "{colors.brand.600}",
                 "Light": "{colors.brand.600}"
               }
             }
