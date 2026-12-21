@@ -886,11 +886,11 @@
         "primary": {
           "default": {
             "$type": "color",
-            "$value": "{colors.neutral.cold.100}",
+            "$value": "{colors.neutral.cold.150}",
             "$description": "Icon colour on a standard surface. Resting state.",
             "$extensions": {
               "modes": {
-                "Dark": "{colors.neutral.cold.100}",
+                "Dark": "{colors.neutral.cold.150}",
                 "Light": "{colors.neutral.stone.900}"
               }
             }
@@ -908,22 +908,22 @@
           },
           "subtle": {
             "$type": "color",
-            "$value": "{colors.neutral.cold.300}",
+            "$value": "{colors.neutral.cold.150}",
             "$description": "Icon colour on a standard surface. De-emphasised step.",
             "$extensions": {
               "modes": {
-                "Dark": "{colors.neutral.cold.300}",
+                "Dark": "{colors.neutral.cold.150}",
                 "Light": "{colors.neutral.stone.750}"
               }
             }
           },
           "subtle-hover": {
             "$type": "color",
-            "$value": "{colors.neutral.cold.150}",
+            "$value": "{colors.neutral.cold.50}",
             "$description": "Icon colour on a standard surface. Hover state of subtle.",
             "$extensions": {
               "modes": {
-                "Dark": "{colors.neutral.cold.150}",
+                "Dark": "{colors.neutral.cold.50}",
                 "Light": "{colors.neutral.stone.900}"
               }
             }

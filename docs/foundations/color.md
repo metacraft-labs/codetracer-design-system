@@ -184,10 +184,10 @@ Icon colour on a standard surface.
 
 | Token (stylus variable) | Use it for | Dark | Light |
 |---|---|---|---|
-| `colors-ui-icon-primary-default` | Resting state. | `#dddddd` | `#353432` |
+| `colors-ui-icon-primary-default` | Resting state. | `#c8c8c8` | `#353432` |
 | `colors-ui-icon-primary-default-hover` | Hover state of default. | `#f3f3f3` | `#1d1c1a` |
-| `colors-ui-icon-primary-subtle` | De-emphasised step. | `#919191` | `#6a6864` |
-| `colors-ui-icon-primary-subtle-hover` | Hover state of subtle. | `#c8c8c8` | `#353432` |
+| `colors-ui-icon-primary-subtle` | De-emphasised step. | `#c8c8c8` | `#6a6864` |
+| `colors-ui-icon-primary-subtle-hover` | Hover state of subtle. | `#f3f3f3` | `#353432` |
 | `colors-ui-icon-primary-disabled` | Non-interactive state. Never rely on colour alone to signal this. | `#818181` | `#787570` |
 | `colors-ui-icon-primary-on-color` | The variant for use on an inverted or coloured background. | `#1b1b1b` | `#efeeec` |
 | `colors-ui-icon-primary-on-color-hover` | Hover state of the on-color variant. | `#282828` | `#f7f6f4` |
