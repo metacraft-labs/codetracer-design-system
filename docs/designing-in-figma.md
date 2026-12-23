@@ -78,6 +78,5 @@ comment pins.
 
 ## Specs
 
-Before designing a feature, read its spec in
-<https://github.com/metacraft-labs/codetracer-specs>. Stay close to it; say so
-when you deviate and why.
+Before designing a feature, read its spec if it has one. Stay close to it; say
+so when you deviate and why.
