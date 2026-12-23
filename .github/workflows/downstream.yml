@@ -62,6 +62,7 @@ jobs:
   # platform legs once the pin moves. The macOS and Windows legs are the
   # scarce ones.
   downstream:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: Downstream (${{ join(matrix.runner, '-') }})
     strategy:
       fail-fast: false
