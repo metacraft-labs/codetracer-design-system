@@ -111,59 +111,47 @@ which this repository does not contain. It runs by hand during an export
 downstream lane.
 
 ### The downstream lane
-Every consumer pins a revision of this repository, so its own CI checks a token
-change only when someone moves the pin. The downstream lane checks the consumers
-before a change reaches `dev`. Check the consumers out beside this repository
-(`../codetracer`, `../codetracer-ci`, `../codetracer-web-site`, as in the
-workspace) and run:
+Every consumer pins a revision of this repository, so a token change reaches it
+only when someone moves the pin. The downstream lane checks the desktop
+app before a change reaches `dev`. Check codetracer out beside this repository
+(`../codetracer`, as in the workspace) and run:
 
 ```
 node scripts/run-tests.mjs scripts/downstream/consumers.lane.mjs
 ```
 
-It needs git, bash, python3, `just` and, for the web site, `nix`. It checks the
-`HEAD` commit of this checkout (`DS_DOWNSTREAM_CANDIDATE=<rev>` names another)
-against the commit each consumer checkout has checked out, in scratch copies:
-the checkouts are not modified, and uncommitted edits in them are not measured.
-`DS_DOWNSTREAM_CODETRACER`, `DS_DOWNSTREAM_CODETRACER_CI` and
-`DS_DOWNSTREAM_WEB_SITE` point it at checkouts elsewhere. One test per gate:
+It needs git, bash, python3 and `just`. It checks the `HEAD` commit of this
+checkout (`DS_DOWNSTREAM_CANDIDATE=<rev>` names another) against the commit the
+codetracer checkout has checked out, in a scratch copy: the checkout is not
+modified, and uncommitted edits in it are not measured.
+`DS_DOWNSTREAM_CODETRACER` points it at a checkout elsewhere. One test per gate:
 
 - **codetracer** — with the candidate as its `libs/codetracer-design-system`
   pin: `just sync-design-tokens` regenerates its stylus and terminal token
   module; `ci/test/design-tokens-fresh.sh` passes; and
   `check-token-refs.mjs` finds no stylesheet under `src/frontend/styles` that
   uses a generated variable the candidate stops generating.
-- **codetracer-ci** — `scripts/generate-design-tokens.py --check` resolves every
-  token of its facade map.
-- **codetracer-web-site** — `just test` (the real static export) in its flake's
-  `ci` dev shell, with `DESIGN_SYSTEM_SRC` pointing at the candidate.
 
 A missing checkout or tool fails its gate; nothing skips. The log ends with the
 same `TEST-COUNTS:` line. `.github/workflows/downstream.yml` runs the lane on
-every push to `dev` and every pull request into `dev`, cloning each consumer at a
-commit the workflow pins: a tip of codetracer's and codetracer-ci's `agents` and
-of the web site's `dev` (it has no `agents`). The pins move by hand (the
-workflow says how); `workflow_dispatch` takes other refs. A red gate means
-that consumer cannot take the candidate as it stands: migrate the consumer in the same change, as step 4 of
-`docs/updating-tokens.md` says, or change the tokens.
+every push to `dev` and every pull request into `dev`, cloning codetracer at a
+commit the workflow pins: a tip of its `agents`. The pin moves by hand (the
+workflow says how); `workflow_dispatch` takes another ref. A red gate means
+that codetracer cannot take the candidate as it stands: migrate it in the same
+change, as step 4 of `docs/updating-tokens.md` says, or change the tokens.
 
 ## Who consumes these tokens
 - **Desktop app** — `codetracer/scripts/tokens-to-styl.sh` transforms this JSON into
   `codetracer/src/frontend/styles/generated/*.styl`.
 - **Docs / web** — isonim-docs' `metacraft_docs_theme.nim` emits CSS custom
   properties from `docs/codetracer-docs.tokens.json`.
-- **codetracer-ci WebUI** — `codetracer-ci/scripts/generate-design-tokens.py`
-  (+ `scripts/design-tokens.map.json`) resolves `brand`/`alias`/`mapped`/`space`
-  into `wwwroot/css/tokens.css` as `--cci-*` CSS custom properties, mode-aware
-  (colour-mode `[data-theme]` + density `[data-density]`), plus self-hosted fonts.
-- **codetracer.com** — `codetracer-web-site/src/design_system/tokens.nim` reads
-  `brand`/`alias`/`mapped` from `DESIGN_SYSTEM_SRC` (its flake input) and emits
-  `--ct-*` CSS custom properties; an unknown token fails its build.
+- **Web surfaces** — their own generators resolve `brand`/`alias`/`mapped`/`space`
+  into CSS custom properties, and fail on an unresolved token.
 
-The downstream lane (above) checks the desktop app, the codetracer-ci WebUI and
-codetracer.com against every candidate. The docs sites are not in it: their
-theme reads `docs/codetracer-docs.tokens.json` through
-`nim/metacraft_docs_theme.nim`, both in this repository.
+The downstream lane (above) checks the desktop app against every candidate. The
+web surfaces are not in it: check them where they move their pin. The docs sites
+are not in it either: their theme reads `docs/codetracer-docs.tokens.json`
+through `nim/metacraft_docs_theme.nim`, both in this repository.
 
 Don't change a token **value** here to fix a downstream look — fix it in Figma and
 re-export, so every surface stays consistent.

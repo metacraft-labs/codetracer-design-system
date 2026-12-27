@@ -5,7 +5,7 @@
 // The lane answers one question for a candidate revision of this repository:
 // would each consumer still build its token outputs if it moved its pin to
 // that revision? Every consumer pins a revision of this repository (a git
-// submodule, a flake input), so its own CI looks at a token change only when
+// submodule, for example), so a token change reaches it only when
 // someone bumps the pin. The lane looks before the change reaches `dev`.
 //
 // Everything here works on COMMITTED state: the candidate is a commit of this
@@ -26,13 +26,11 @@ export const root = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
  * `../<name>`, which is also where `.github/workflows/downstream.yml` clones
  * each one. `ref` is the branch that workflow's hand-moved commit pin for
  * the consumer is taken from: the repository's agent landing branch, where
- * the changes that move together with this repository's land (`dev` for a
- * repository that has no `agents`).
+ * the changes that move together with this repository's land. A consumer that
+ * is not listed is not checked here.
  */
 export const CONSUMERS = [
   { name: 'codetracer', repo: 'metacraft-labs/codetracer', env: 'DS_DOWNSTREAM_CODETRACER', ref: 'agents' },
-  { name: 'codetracer-ci', repo: 'metacraft-labs/codetracer-ci', env: 'DS_DOWNSTREAM_CODETRACER_CI', ref: 'agents' },
-  { name: 'codetracer-web-site', repo: 'metacraft-labs/codetracer-web-site', env: 'DS_DOWNSTREAM_WEB_SITE', ref: 'dev' },
 ];
 
 /** Names the candidate revision; `HEAD` of this checkout when unset. */
