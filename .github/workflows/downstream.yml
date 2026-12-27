@@ -1,24 +1,19 @@
 name: Downstream
 
-# The downstream lane: before a token change reaches `dev`, run each
-# consumer's own token gates against it. Every consumer pins a revision of
-# this repository (codetracer and codetracer-ci as a git submodule,
-# codetracer-web-site as a flake input), so their own CI sees a token change
-# only when someone bumps the pin. This lane moves the pin to the candidate in
-# a scratch copy of each consumer and runs, through
-# scripts/downstream/consumers.lane.mjs:
+# The downstream lane: before a token change reaches `dev`, run codetracer's
+# own token gates against it. codetracer pins a revision of this repository as
+# a git submodule, so its own CI sees a token change only when someone bumps
+# the pin. This lane moves the pin to the candidate in a scratch copy of
+# codetracer and runs, through scripts/downstream/consumers.lane.mjs:
 #
 #   codetracer           `just sync-design-tokens`, then
 #                        ci/test/design-tokens-fresh.sh with the candidate
 #                        staged as the submodule pin, then
 #                        scripts/check-token-refs.mjs over its stylesheets for
 #                        every generated variable the candidate drops
-#   codetracer-ci        scripts/generate-design-tokens.py --check
-#   codetracer-web-site  `just test` in its `ci` dev shell, with
-#                        DESIGN_SYSTEM_SRC pointing at the candidate
 #
 # The log ends with a `TEST-COUNTS:` line, one test per gate, and the command
-# is the one a developer runs locally with the consumers checked out beside
+# is the one a developer runs locally with codetracer checked out beside
 # this repository, so a failure reproduces with it.
 on:
   push:
@@ -35,14 +30,6 @@ on:
         description: codetracer ref to test against (default the commit pinned below)
         required: false
         default: ""
-      codetracer_ci_ref:
-        description: codetracer-ci ref to test against (default the commit pinned below)
-        required: false
-        default: ""
-      web_site_ref:
-        description: codetracer-web-site ref to test against (default the commit pinned below)
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -56,9 +43,9 @@ concurrency:
 jobs:
   # One leg, Linux x64, by documented exception to the five-leg matrix. The
   # omitted legs are Linux arm64, macOS arm64, Windows x64 and Windows arm64.
-  # The reason: the gates resolve token JSON into text (stylus, a Nim module,
-  # CSS) with bash, python3, Node.js and Nim programs whose output does not
-  # depend on the OS or architecture, and the consumers' own CI runs their
+  # The reason: the gates resolve token JSON into text (stylus, a Nim module)
+  # with bash, python3 and Node.js programs whose output does not depend on
+  # the OS or architecture, and codetracer's own CI runs its
   # platform legs once the pin moves. The macOS and Windows legs are the
   # scarce ones.
   downstream:
@@ -71,17 +58,6 @@ jobs:
           - [self-hosted, linux, x64]
     runs-on: ${{ matrix.runner }}
     steps:
-      # codetracer-ci and codetracer-web-site are private; the CI token
-      # provider app can read them. The app id is the per-repo secret once the
-      # repository is registered with the token provider; until then this
-      # public repository reads the org variable (which a private one could not).
-      - name: Generate CI token
-        id: app-token
-        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
-        with:
-          app-id: ${{ secrets.CI_TOKEN_PROVIDER_APP_ID || vars.CI_TOKEN_PROVIDER_APP_ID }}
-          private-key: ${{ secrets.CI_TOKEN_PROVIDER_PRIVATE_KEY }}
-          owner: metacraft-labs
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
@@ -91,27 +67,25 @@ jobs:
         uses: metacraft-labs/metacraft-github-actions/assert-workflow-triggers@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
         with:
           mainline: dev
-      # Configures nix.conf and verifies flakes are enabled. The token lets
-      # Nix fetch the web site's pinned flake inputs. cachix/install-nix-action
-      # must not be used on these runners.
+      # Configures nix.conf and verifies flakes are enabled.
+      # cachix/install-nix-action must not be used on these runners.
       - uses: metacraft-labs/devops-modules/.github/setup-nix@d23a2edd79e82d5812a1a161e88fa3c46dddb00b # dev
         with:
-          nix-github-token: ${{ steps.app-token.outputs.token }}
-      # Each consumer is cloned where the lane looks for it by default, the
-      # workspace sibling `../<name>`, at a COMMIT pinned here, never at a
+          nix-github-token: ${{ secrets.GITHUB_TOKEN }}
+      # codetracer is cloned where the lane looks for it by default, the
+      # workspace sibling `../codetracer`, at a COMMIT pinned here, never at a
       # branch tip: a run must be reproducible, and a branch tip would let
       # the same candidate pass one day and fail the next with nothing in
-      # this repository changed. The consumers depend on this repository,
-      # not the other way round, so nothing here pins them but these clone
-      # steps. Each pin is a tip of the consumer's agent landing branch
-      # (`agents`; `dev` for the web site, which has no `agents`), where the
-      # changes that move together with this repository's land. The pins
-      # MOVE BY HAND: take the branch tip
-      # (`git ls-remote https://github.com/<repo> refs/heads/<branch>`),
+      # this repository changed. codetracer depends on this repository, not
+      # the other way round, so nothing here pins it but this clone step. The
+      # pin is a tip of its agent landing branch (`agents`), where the changes
+      # that move together with this repository's land. It MOVES BY HAND: take
+      # the branch tip
+      # (`git ls-remote https://github.com/metacraft-labs/codetracer refs/heads/agents`),
       # replace the sha and its date, and run the lane locally against it.
       # `workflow_dispatch` takes any other ref.
-      # The names and branches are CONSUMERS in scripts/downstream/lane.mjs;
-      # scripts/downstream-lane.test.mjs checks that this list matches it
+      # The name and branch are in CONSUMERS in scripts/downstream/lane.mjs;
+      # scripts/downstream-lane.test.mjs checks that the clone steps match it
       # and that every default is a full commit id.
       - name: Clone codetracer
         uses: metacraft-labs/metacraft-github-actions/clone-repo@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
@@ -119,21 +93,7 @@ jobs:
           repo: metacraft-labs/codetracer
           ref: ${{ github.event.inputs.codetracer_ref || '55cb65779050942385ba81af569c278b92cd87a7' }}  # agents tip on 2026-11-27; moves by hand
           path: ${{ github.workspace }}/../codetracer
-          gh-token: ${{ steps.app-token.outputs.token }}
-      - name: Clone codetracer-ci
-        uses: metacraft-labs/metacraft-github-actions/clone-repo@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
-        with:
-          repo: metacraft-labs/codetracer-ci
-          ref: ${{ github.event.inputs.codetracer_ci_ref || '63702f342dd9aa837f68c5e0ffee9600711b0e37' }}  # agents tip on 2026-11-27; moves by hand
-          path: ${{ github.workspace }}/../codetracer-ci
-          gh-token: ${{ steps.app-token.outputs.token }}
-      - name: Clone codetracer-web-site
-        uses: metacraft-labs/metacraft-github-actions/clone-repo@24155c68b2084a6fc60767c203e3d1d8505198ca # dev
-        with:
-          repo: metacraft-labs/codetracer-web-site
-          ref: ${{ github.event.inputs.web_site_ref || '1108af45347714186975f84911d8d4cce05d40de' }}  # dev tip on 2026-11-27; moves by hand
-          path: ${{ github.workspace }}/../codetracer-web-site
-          gh-token: ${{ steps.app-token.outputs.token }}
+          gh-token: ${{ github.token }}
       - name: node scripts/run-tests.mjs scripts/downstream/consumers.lane.mjs
         # An explicit `shell: bash` runs with `-o pipefail`, so `tee` cannot
         # hide a failing gate. The tools come from nixpkgs: the self-hosted

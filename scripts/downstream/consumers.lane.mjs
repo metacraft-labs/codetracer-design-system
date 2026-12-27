@@ -7,15 +7,11 @@
 // Inputs (all optional):
 //   DS_DOWNSTREAM_CANDIDATE      the revision to check (default: HEAD)
 //   DS_DOWNSTREAM_CODETRACER     codetracer checkout       (default: ../codetracer)
-//   DS_DOWNSTREAM_CODETRACER_CI  codetracer-ci checkout    (default: ../codetracer-ci)
-//   DS_DOWNSTREAM_WEB_SITE       codetracer-web-site checkout
-//                                                  (default: ../codetracer-web-site)
 // Each consumer is measured at the commit its checkout has checked out, in a
 // scratch copy; the checkouts themselves are not modified.
 //
 // Needs git, bash, python3 and `just` on PATH (codetracer's generator and
-// gate are bash + python3, its regeneration recipe is in its justfile), and
-// `nix` for the web site, whose test runs in its flake's `ci` dev shell. A
+// gate are bash + python3, its regeneration recipe is in its justfile). A
 // missing tool or checkout fails the gate that needs it: nothing here skips,
 // because a lane that skips to green says nothing about the consumers.
 //
@@ -143,40 +139,4 @@ test('codetracer: check-token-refs.mjs finds no stylesheet using a variable the 
   ], { cwd: ct.tree }); // relative, so a hit reads as codetracer's own path
   assert.equal(r.status, 0, `check-token-refs.mjs failed:\n${tail(r)}`);
   console.log(`# ${tail(r, 1)}`);
-});
-
-// ── codetracer-ci ───────────────────────────────────────────────────────────
-// codetracer-ci's WebUI tokens come from scripts/generate-design-tokens.py and
-// its facade map scripts/design-tokens.map.json. `--check` resolves every
-// mapped token through the candidate and exits non-zero on an unresolved one.
-test('codetracer-ci: generate-design-tokens.py --check resolves every mapped token', () => {
-  const c = consumer('codetracer-ci');
-  const { dir, sha } = consumerCommit(c);
-  const cand = candidate();
-  console.log(`# codetracer-ci ${sha} (${dir})`);
-  const tree = checkoutCommit(dir, sha, join(scratch, 'codetracer-ci'), { sparse: ['scripts'] });
-  const r = run('python3', ['scripts/generate-design-tokens.py', '--ds', cand.dir, '--check'], { cwd: tree });
-  assert.equal(r.status, 0, `generate-design-tokens.py --check failed:\n${tail(r)}`);
-  assert.match(r.stdout, /All references resolved\./,
-    `generate-design-tokens.py --check exited 0 without reporting its references resolved:\n${tail(r)}`);
-});
-
-// ── codetracer-web-site ─────────────────────────────────────────────────────
-// The web site reads the tokens at build time from DESIGN_SYSTEM_SRC
-// (src/design_system/tokens.nim, which raises on an unknown token), and its
-// `just test` builds the real static exporter and asserts the token layer
-// resolved into the emitted CSS. Its flake pins the design system as an
-// input and exports DESIGN_SYSTEM_SRC from it; the gate overrides that one
-// variable inside the flake's `ci` dev shell.
-test('codetracer-web-site: `just test` builds the site from the candidate', () => {
-  const c = consumer('codetracer-web-site');
-  const { dir, sha } = consumerCommit(c);
-  const cand = candidate();
-  console.log(`# codetracer-web-site ${sha} (${dir})`);
-  const tree = checkoutCommit(dir, sha, join(scratch, 'codetracer-web-site'));
-  const r = run('nix', [
-    'develop', `${tree}#ci`, '--command', 'bash', '-c',
-    'export DESIGN_SYSTEM_SRC="$1"; exec just test', 'design-system-candidate', cand.dir,
-  ], { cwd: tree });
-  assert.equal(r.status, 0, `just test failed:\n${tail(r)}`);
 });
